@@ -1,0 +1,12 @@
+{% extends 'core/base.html' %}
+{% block title %}Book a Service | Travel Management System{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <h2>{{ title }}</h2>
+    <form method="post" class="form-card">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+</div>
+{% endblock %}

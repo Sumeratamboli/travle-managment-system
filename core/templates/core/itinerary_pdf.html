@@ -1,0 +1,16 @@
+{% extends 'core/base.html' %}
+{% block title %}Itineraries PDF{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <h2>{{ user.username }}'s Itineraries</h2>
+    {% for it in itineraries %}
+        <div style="margin-bottom:18px; padding:12px; border-left:6px solid {{ it.color }}; background:#f8fafc;">
+            <h3>{{ it.title }}</h3>
+            <p><strong>Dates:</strong> {{ it.start_date }} - {{ it.end_date }}</p>
+            <div>{{ it.details|linebreaks }}</div>
+        </div>
+    {% empty %}
+        <p>No itineraries found.</p>
+    {% endfor %}
+</div>
+{% endblock %}

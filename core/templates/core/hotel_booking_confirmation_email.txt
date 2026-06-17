@@ -1,0 +1,10 @@
+Hello {{ booking.user.username }},
+
+Your hotel booking has been confirmed.
+
+Hotel: {{ booking.hotel_name }}
+Check in: {{ booking.check_in }}
+Check out: {{ booking.check_out }}
+Total Price: ${{ booking.total_price }}
+
+Thank you for booking with Travel Management System.

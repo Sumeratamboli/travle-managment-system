@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+{% block title %}About | Travel Management System{% endblock %}
+{% block content %}
+    <section class="section">
+        <h2>System Overview</h2>
+        <p>This Travel Management System prototype supports user profiles, travel packages, hotel and cab bookings, payments, and itineraries.</p>
+    </section>
+    <section class="section">
+        <h2>Core Features</h2>
+        <div class="grid">
+            <div class="feature">
+                <h3>Profile Management</h3>
+                <p>Users can manage personal information and travel history.</p>
+            </div>
+            <div class="feature">
+                <h3>Booking Management</h3>
+                <p>Supports hotel and cab bookings in one platform.</p>
+            </div>
+            <div class="feature">
+                <h3>Package Management</h3>
+                <p>Agencies can create travel packages with pricing and itineraries.</p>
+            </div>
+            <div class="feature">
+                <h3>Payment Integration</h3>
+                <p>Track payments securely and efficiently.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <h2>Next Steps</h2>
+        <p>Use the admin interface to add packages, bookings, users, and payments. The next step is adding forms and user authentication for a production-ready system.</p>
+        <a class="cta" href="/">Back to home</a>
+    </section>
+{% endblock %}

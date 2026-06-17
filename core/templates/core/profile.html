@@ -1,0 +1,19 @@
+{% extends 'core/base.html' %}
+{% block title %}Profile | Travel Management System{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <h2>Profile</h2>
+    <div class="profile-grid">
+        <div>
+            <p><strong>Username:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email }}</p>
+            <p><strong>Phone:</strong> {{ user.phone }}</p>
+            <p><strong>Preferences:</strong> {{ user.preferences }}</p>
+        </div>
+        <div>
+            <p><strong>Travel History:</strong></p>
+            <p>{{ user.travel_history|linebreaks }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

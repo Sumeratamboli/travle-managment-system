@@ -1,0 +1,10 @@
+Hello {{ booking.user.username }},
+
+Your cab booking has been confirmed.
+
+Pickup: {{ booking.pickup_location }}
+Dropoff: {{ booking.dropoff_location }}
+Pickup Date: {{ booking.pickup_date }}
+Total Price: ${{ booking.total_price }}
+
+Thank you for booking with Travel Management System.

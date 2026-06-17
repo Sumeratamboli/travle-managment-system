@@ -1,0 +1,115 @@
+{% extends 'core/base.html' %}
+{% block title %}Itinerary Calendar | Travel Management System{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <div class="calendar-header">
+        <div>
+            <h2>Itinerary Calendar</h2>
+            <p>{{ month_name }} {{ year }}</p>
+        </div>
+        <div class="calendar-nav">
+            <a class="cta" href="?year={{ prev_month.year }}&month={{ prev_month.month }}">Previous</a>
+            <a class="cta" href="?year={{ next_month.year }}&month={{ next_month.month }}">Next</a>
+            <a class="cta" href="{% url 'itinerary_pdf' %}">Export PDF</a>
+        </div>
+    </div>
+    <div class="calendar-legend">
+        <span class="legend-badge">●</span>
+        Multi-day itineraries display as events across each covered date. Hover an item for itinerary dates.
+    </div>
+    <div class="month-grid">
+        <div class="day-header">Sun</div>
+        <div class="day-header">Mon</div>
+        <div class="day-header">Tue</div>
+        <div class="day-header">Wed</div>
+        <div class="day-header">Thu</div>
+        <div class="day-header">Fri</div>
+        <div class="day-header">Sat</div>
+        {% for week in weeks %}
+            {% for day in week %}
+                <div class="day-cell {% if not day.in_month %}outside-month{% endif %} {% if day.today %}today{% endif %}">
+                    <div class="day-number">{{ day.date.day }}</div>
+                    {% if day.events %}
+                        <ul class="day-events">
+                            {% for event in day.events %}
+                                <li class="event-item" title="{{ event.start_date }} - {{ event.end_date }}" 
+                                    data-pk="{{ event.pk }}"
+                                    data-title="{{ event.title|escapejs }}" 
+                                    data-start="{{ event.start_date }}" 
+                                    data-end="{{ event.end_date }}" 
+                                    data-details="{{ event.details|linebreaksbr|escapejs }}"
+                                    data-color="{{ event.color }}"
+                                >
+                                    <span class="event-bullet" style="background: {{ event.color }}"></span>
+                                    {{ event.title }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        {% endfor %}
+    </div>
+    <!-- Event detail modal -->
+    <div id="event-modal" class="modal" aria-hidden="true" style="display:none;">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <button class="modal-close">×</button>
+            <h3 id="modal-title"></h3>
+            <p><strong>Dates:</strong> <span id="modal-dates"></span></p>
+            <div id="modal-details"></div>
+            <div class="modal-actions">
+                <a id="modal-edit" class="cta" href="#">Edit</a>
+                <!-- Sync to Google button: posts to sync endpoint for this itinerary -->
+                <form id="modal-sync-form" method="post" action="#" style="display:inline; margin-left:8px;">
+                    {% csrf_token %}
+                    <button id="modal-sync-btn" type="submit" class="cta" style="background:#059669">Sync to Google</button>
+                </form>
+                <form id="modal-delete-form" method="post" style="display:inline; margin-left:8px;">
+                    {% csrf_token %}
+                    <button type="submit" class="cta" style="background:#ef4444">Delete</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+        function closeModal(){
+            const m = document.getElementById('event-modal');
+            m.style.display = 'none';
+            m.setAttribute('aria-hidden','true');
+        }
+        function openModal(data){
+            const m = document.getElementById('event-modal');
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-dates').textContent = data.start + ' - ' + data.end;
+            document.getElementById('modal-details').innerHTML = data.details.replace(/\n/g,'<br/>');
+            document.getElementById('modal-edit').href = '/itinerary/' + data.pk + '/edit/';
+            // Wire delete and sync forms to the selected itinerary PK
+            const deleteForm = document.getElementById('modal-delete-form');
+            deleteForm.action = '/itinerary/' + data.pk + '/delete/';
+            const syncForm = document.getElementById('modal-sync-form');
+            syncForm.action = '/itinerary/' + data.pk + '/sync-google/';
+            m.style.display = 'block';
+            m.setAttribute('aria-hidden','false');
+        }
+        document.querySelectorAll('.event-item').forEach(function(el){
+            el.addEventListener('click', function(){
+                const data = {
+                    title: el.getAttribute('data-title'),
+                    start: el.getAttribute('data-start'),
+                    end: el.getAttribute('data-end'),
+                    details: el.getAttribute('data-details') || '',
+                    pk: el.getAttribute('data-pk') || ''
+                };
+                openModal(data);
+            });
+        });
+        document.querySelectorAll('.modal-close, .modal-backdrop').forEach(function(el){
+            el.addEventListener('click', closeModal);
+        });
+    });
+    </script>
+</div>
+{% endblock %}

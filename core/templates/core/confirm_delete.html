@@ -1,0 +1,13 @@
+{% extends 'core/base.html' %}
+{% block title %}Confirm Delete{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <h2>{{ title }}</h2>
+    <p>Are you sure you want to delete "{{ object }}"?</p>
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" class="cta" style="background:#ef4444">Yes, delete</button>
+        <a href="javascript:history.back()" class="cta" style="background:#94a3b8">Cancel</a>
+    </form>
+</div>
+{% endblock %}

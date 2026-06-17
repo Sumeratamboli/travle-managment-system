@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+{% block title %}Search Packages | Travel Management System{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <h2>Search Packages</h2>
+    <form method="get" class="form-card search-card">
+        <input type="text" name="q" placeholder="Search for travel packages..." value="{{ query }}" />
+        <div class="filter-row">
+            <input type="number" step="0.01" name="min_price" placeholder="Min price" value="{{ min_price }}" />
+            <input type="number" step="0.01" name="max_price" placeholder="Max price" value="{{ max_price }}" />
+            <input type="date" name="start_date" value="{{ start_date }}" />
+            <input type="date" name="end_date" value="{{ end_date }}" />
+            <select name="availability">
+                <option value="1" {% if availability == '1' %}selected{% endif %}>Available only</option>
+                <option value="0" {% if availability == '0' %}selected{% endif %}>All packages</option>
+            </select>
+        </div>
+        <button type="submit">Search</button>
+    </form>
+    <div class="package-list">
+        {% for package in packages %}
+            <article class="package-card">
+                <h3><a href="{% url 'package_detail' package.pk %}">{{ package.name }}</a></h3>
+                <p>{{ package.description|truncatechars:140 }}</p>
+                <p><strong>Price:</strong> ${{ package.price }}</p>
+                <p><strong>Itinerary:</strong> {{ package.itinerary|truncatechars:90 }}</p>
+                <a class="cta" href="{% url 'package_detail' package.pk %}">View Package</a>
+            </article>
+        {% empty %}
+            <p>No packages match your search.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

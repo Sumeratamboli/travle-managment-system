@@ -1,0 +1,19 @@
+<nav class="site-nav">
+    <a href="/">Home</a>
+    <a href="/about/">About</a>
+    {% if user.is_authenticated %}
+        <a href="/profile/">Profile</a>
+        <a href="/bookings/">My Bookings</a>
+        <a href="/itinerary-calendar/">Itinerary Calendar</a>
+        <a href="/create-itinerary/">Create Itinerary</a>
+        <a href="/search/">Search Packages</a>
+        {% if user.is_superuser %}
+            <a href="/admin-dashboard/">Admin Dashboard</a>
+            <a href="/admin/">Admin Site</a>
+        {% endif %}
+        <a href="/logout/">Logout</a>
+    {% else %}
+        <a href="/login/">Login</a>
+        <a href="/register/">Register</a>
+    {% endif %}
+</nav>

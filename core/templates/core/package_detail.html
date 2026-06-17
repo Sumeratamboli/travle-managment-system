@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}{{ package.name }} | Travel Management System{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <h2>{{ package.name }}</h2>
+    <p>{{ package.description }}</p>
+    <p><strong>Price:</strong> ${{ package.price }}</p>
+    <p><strong>Itinerary:</strong> {{ package.itinerary }}</p>
+
+    <h3>Book this package</h3>
+    <form method="post" class="form-card">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Book Package</button>
+    </form>
+</div>
+{% endblock %}

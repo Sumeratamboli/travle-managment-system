@@ -1,0 +1,69 @@
+{% extends 'core/base.html' %}
+{% block title %}My Bookings | Travel Management System{% endblock %}
+{% block content %}
+<div class="page-panel">
+    <h2>My Bookings & Payments</h2>
+    <div class="booking-grid">
+        <section>
+            <h3>Hotel Bookings</h3>
+            {% if hotel_bookings %}
+                <ul>
+                    {% for booking in hotel_bookings %}
+                        <li>{{ booking.hotel_name }} from {{ booking.check_in }} to {{ booking.check_out }} - ${{ booking.total_price }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No hotel bookings yet.</p>
+            {% endif %}
+        </section>
+        <section>
+            <h3>Cab Bookings</h3>
+            {% if cab_bookings %}
+                <ul>
+                    {% for booking in cab_bookings %}
+                        <li>{{ booking.pickup_location }} → {{ booking.dropoff_location }} on {{ booking.pickup_date }} - ${{ booking.total_price }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No cab bookings yet.</p>
+            {% endif %}
+        </section>
+        <section>
+            <h3>Payments</h3>
+            {% if payments %}
+                <ul>
+                    {% for payment in payments %}
+                        <li>${{ payment.amount }} - {{ payment.status }} ({{ payment.payment_date|date:'M d, Y' }})</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No payments recorded yet.</p>
+            {% endif %}
+        </section>
+        <section>
+            <h3>Itineraries</h3>
+            {% if itineraries %}
+                <ul>
+                    {% for itinerary in itineraries %}
+                        <li>{{ itinerary.title }} from {{ itinerary.start_date }} to {{ itinerary.end_date }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No itineraries created yet.</p>
+            {% endif %}
+        </section>
+        <section>
+            <h3>Package Bookings</h3>
+            {% if package_bookings %}
+                <ul>
+                    {% for booking in package_bookings %}
+                        <li>{{ booking.package.name }} x{{ booking.traveler_count }} - ${{ booking.total_price }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No package bookings yet.</p>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'core/base.html' %}
+{% block title %}Home | Travel Management System{% endblock %}
+{% block content %}
+    <section class="section">
+        <h2>Featured Travel Packages</h2>
+        <div class="package-list">
+            {% for package in packages %}
+                <article class="package-card">
+                    <h3>{{ package.name }}</h3>
+                    <p>{{ package.description|truncatechars:120 }}</p>
+                    <p><strong>Price:</strong> ${{ package.price }}</p>
+                    <p><strong>Itinerary:</strong> {{ package.itinerary|truncatechars:100 }}</p>
+                    <a class="cta" href="{% url 'package_detail' package.pk %}">View Package</a>
+                </article>
+            {% empty %}
+                <p>No travel packages are available yet.</p>
+            {% endfor %}
+        </div>
+    </section>
+    <section class="section">
+        <h2>System Capabilities</h2>
+        <div class="grid">
+            <div class="feature">
+                <h3>User Profiles</h3>
+                <p>Create profiles, manage preferences, and view travel history.</p>
+            </div>
+            <div class="feature">
+                <h3>Booking Management</h3>
+                <p>Manage hotel and cab bookings with an integrated workflow.</p>
+            </div>
+            <div class="feature">
+                <h3>Itinerary Planning</h3>
+                <p>Keep travel schedules, destinations, and activities organized.</p>
+            </div>
+            <div class="feature">
+                <h3>Payment Tracking</h3>
+                <p>Store payment records and support secure transaction flows.</p>
+            </div>
+        </div>
+    </section>
+    <section class="section">
+        <h2>Why Use This System</h2>
+        <div class="grid">
+            <div class="feature">
+                <h3>Efficiency</h3>
+                <p>Automates travel operations and minimizes manual work.</p>
+            </div>
+            <div class="feature">
+                <h3>Customer Experience</h3>
+                <p>Offers a clean user interface for travel planning.</p>
+            </div>
+            <div class="feature">
+                <h3>Scalability</h3>
+                <p>Designed for growth from agencies to tourism operators.</p>
+            </div>
+            <div class="feature">
+                <h3>Responsive</h3>
+                <p>Built to work on desktop and mobile devices.</p>
+            </div>
+        </div>
+    </section>
+    <a class="cta" href="/about/">Learn more</a>
+{% endblock %}
